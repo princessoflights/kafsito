@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קפסיטו · בית קלייה וקפה בנווה צדק</title>
+<meta name="description" content="קפסיטו – בית קלייה וקפה ברחוב שבזי. קולים בכל בוקר, אופים מהשעה חמש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tile:#F2E6DA;      /* קצף חלב */
+    --tile-deep:#DEC6B0;
+    --ink:#2A1710;       /* אספרסו */
+    --oxblood:#4A1712;   /* אדום-חום עמוק */
+    --cherry:#A8261C;    /* פרי הקפה */
+    --crema:#E3A977;     /* קרמל */
+    --paper:#FBF6F0;
+    --ink-soft:#6E4B3C;
+
+    --display:"Karantina", "Assistant", sans-serif;
+    --body:"Assistant", system-ui, sans-serif;
+
+    --step--1:clamp(.88rem,.85rem + .15vw,.95rem);
+    --step-0:clamp(1.05rem,1rem + .25vw,1.2rem);
+    --step-1:clamp(1.3rem,1.2rem + .5vw,1.6rem);
+    --step-2:clamp(2.2rem,1.8rem + 2vw,3.4rem);
+    --step-3:clamp(3.2rem,2.4rem + 4vw,6rem);
+
+    --gutter:clamp(1.25rem,4vw,3.5rem);
+    --max:1280px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);font-size:var(--step-0);line-height:1.6;color:var(--ink);background:var(--tile);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cherry);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:.9;letter-spacing:0}
+  h2{font-size:var(--step-3)}
+  p{max-width:60ch}
+  .skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--paper);padding:.6rem 1rem;z-index:100}
+  .skip:focus{inset-inline-start:1rem}
+
+  /* ---------- כפתורים ---------- */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font:600 var(--step-0)/1 var(--body);padding:.95rem 1.6rem;border-radius:999px;text-decoration:none;border:2px solid currentColor;transition:background .2s,color .2s}
+  .btn-solid{background:var(--crema);color:var(--ink);border-color:var(--crema)}
+  .btn-solid:hover{background:var(--paper);border-color:var(--paper)}
+  .btn-line{color:var(--paper)}
+  .btn-line:hover{background:var(--paper);color:var(--ink)}
+  .btn-ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn-ink:hover{background:var(--cherry);border-color:var(--cherry)}
+
+  /* ---------- ניווט ---------- */
+  .nav{position:absolute;inset-inline:0;top:0;z-index:20;color:var(--paper)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.4rem}
+  .logo{font:700 2.4rem/1 var(--display);text-decoration:none;color:var(--crema)}
+  .nav ul{display:flex;gap:2rem;list-style:none}
+  .nav ul a{text-decoration:none;font-weight:600;opacity:.85}
+  .nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+  .nav .btn{padding:.65rem 1.2rem;font-size:var(--step--1)}
+
+  /* ---------- גיבור ---------- */
+  .hero{position:relative;background:var(--ink);color:var(--paper);min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden;padding-top:6rem}
+  .hero-word{position:relative;align-self:center;text-align:center;font-family:var(--display);font-weight:700;font-size:min(29vw,60svh);line-height:.78;user-select:none}
+  .hero-word .layer{display:block;color:rgb(255 255 255 / .35)}  /* לבן, 65% שקיפות */
+  .hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;
+    opacity:0;transform:scale(1.08) translate3d(var(--vx,0),var(--vy,0),0);transition:opacity 1.6s,transform 1.4s cubic-bezier(.2,.7,.1,1)}
+  .hero.video-on .hero-video{opacity:1}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,rgb(42 23 16 / .7) 0%,rgb(42 23 16 / .45) 40%,rgb(42 23 16 / .55) 65%,rgb(74 23 18 / .95) 100%)}
+  .hero-word .rise{display:block;animation:rise 1.4s cubic-bezier(.2,.7,.1,1) both}
+  @keyframes rise{from{transform:translateY(22%);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+
+  .hero-foot{display:grid;grid-template-columns:1.3fr 1fr auto;gap:2rem;align-items:end;padding-block:2rem 2.6rem;border-top:1px solid rgb(251 246 240 / .18)}
+  .hero-foot p{font-size:var(--step-1);line-height:1.35;max-width:30ch;animation:rise 1.2s .5s cubic-bezier(.2,.7,.1,1) both}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;animation:rise 1.2s .7s cubic-bezier(.2,.7,.1,1) both}
+  .status{display:flex;align-items:center;gap:.6rem;font-weight:600;white-space:nowrap;animation:rise 1.2s .9s cubic-bezier(.2,.7,.1,1) both}
+  .status .dot{width:.7rem;height:.7rem;border-radius:50%;background:#7FBF7A;box-shadow:0 0 0 0 rgb(127 191 122 / .7);animation:pulse 2s infinite}
+  .status.closed .dot{background:var(--cherry);animation:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 .7rem rgb(127 191 122 / 0)}100%{box-shadow:0 0 0 0 rgb(127 191 122 / 0)}}
+  .status small{display:block;font-weight:400;opacity:.7;font-size:var(--step--1)}
+
+  /* ---------- הקלייה של השבוע ---------- */
+  .roast{padding-block:clamp(5rem,10vw,9rem)}
+  .roast .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .roast-photo{position:relative}
+  .roast-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 6px 6px}
+  .roast-photo .stamp{position:absolute;inset-inline-end:-1.2rem;bottom:2.5rem;width:9.5rem;height:9.5rem;border-radius:50%;background:var(--cherry);color:var(--paper);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);line-height:1.15}
+  .stamp b{font:700 3rem/1 var(--display);display:block}
+  .roast-text h2{margin-block:.3rem 1.4rem}
+  .kicker{font-weight:700;color:var(--cherry)}
+  .origin{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.6rem;margin-block:2rem;padding-block:1.6rem;border-block:1px solid var(--tile-deep)}
+  .origin dt{color:var(--ink-soft)}
+  .origin dd{font-weight:600}
+  .notes{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin-bottom:2.2rem}
+  .notes li{background:var(--paper);padding:.4rem 1rem;border-radius:999px;font-weight:600}
+
+  /* ---------- תפריט ---------- */
+  .menu{background:var(--paper);padding-block:clamp(5rem,10vw,8rem)}
+  .menu-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+  .tabs{display:flex;gap:.4rem;background:var(--tile);padding:.35rem;border-radius:999px}
+  .tabs button{font:600 var(--step-0)/1 var(--body);border:0;background:none;color:var(--ink);padding:.75rem 1.4rem;border-radius:999px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .menu-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+  .menu-photo{position:sticky;top:2rem;overflow:hidden;border-radius:6px}
+  .menu-photo img{width:100%;aspect-ratio:1;object-fit:cover;transition:opacity .45s,transform 1.2s}
+  .menu-photo img.swap{opacity:0;transform:scale(1.04)}
+  .panel[hidden]{display:none}
+  .items{list-style:none}
+  .items li{padding-block:1.2rem;border-bottom:1px solid var(--tile-deep)}
+  .items .row{display:flex;align-items:baseline;gap:.8rem}
+  .items h3{font:700 var(--step-1)/1.2 var(--body)}
+  .items .lead{flex:1;border-bottom:2px dotted var(--tile-deep);transform:translateY(-.3rem)}
+  .items .price{font:700 2rem/1 var(--display);color:var(--cherry)}
+  .items p{color:var(--ink-soft);margin-top:.25rem}
+  .menu-note{margin-top:2rem;color:var(--ink-soft);font-size:var(--step--1)}
+
+  /* ---------- מהגרגר לכוס ---------- */
+  .path{padding-block:clamp(5rem,10vw,8rem)}
+  .path-intro{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3.5rem}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+  .steps li{counter-increment:s}
+  .steps img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;margin-bottom:1rem}
+  .steps h3{font-size:var(--step-2);display:flex;align-items:baseline;gap:.6rem}
+  .steps h3::before{content:counter(s);font:700 var(--step--1)/1 var(--body);color:var(--paper);background:var(--cherry);width:1.7rem;height:1.7rem;border-radius:50%;display:inline-grid;place-content:center;transform:translateY(-.4rem)}
+  .steps p{color:var(--ink-soft);margin-top:.4rem;font-size:var(--step--1)}
+
+  /* ---------- המקום ---------- */
+  .place{background:var(--oxblood);color:var(--paper);padding-block:clamp(5rem,10vw,8rem)}
+  .place h2{color:var(--crema)}
+  .place-top{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+  .place-top p{opacity:.8}
+  .mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(180px,22vw));gap:1rem}
+  .mosaic figure{overflow:hidden;border-radius:6px;position:relative}
+  .mosaic img{width:100%;height:100%;object-fit:cover}
+  .mosaic .big{grid-row:span 2}
+  .mosaic .wide{grid-column:span 2}
+  .mosaic figcaption{position:absolute;inset-inline-start:1rem;bottom:1rem;background:rgb(42 23 16 / .75);backdrop-filter:blur(6px);padding:.35rem .85rem;border-radius:999px;font-size:var(--step--1)}
+
+  /* ---------- ביקור ---------- */
+  .visit{padding-block:clamp(5rem,10vw,8rem)}
+  .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+  .visit address{font-style:normal;font-size:var(--step-1);margin-block:1.4rem 2rem;line-height:1.4}
+  .hours{width:100%;border-collapse:collapse;font-size:var(--step-1)}
+  .hours td{padding-block:.9rem;border-bottom:1px solid var(--tile-deep)}
+  .hours td:last-child{text-align:left;font-variant-numeric:tabular-nums;direction:ltr}
+  .hours tr.today td{color:var(--cherry);font-weight:700}
+  .hours tr.today td:first-child::after{content:" · היום";font-weight:400}
+
+  /* ---------- שקית חודשית ---------- */
+  .club{position:relative;color:var(--paper);overflow:hidden}
+  .club img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .club::before{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgb(168 38 28 / .95) 35%,rgb(168 38 28 / .35));z-index:1}
+  .club .wrap{position:relative;z-index:2;padding-block:clamp(5rem,10vw,8rem)}
+  .club h2{max-width:12ch;margin-bottom:1.2rem}
+  .club form{display:flex;gap:.6rem;margin-top:2rem;max-width:30rem;flex-wrap:wrap}
+  .club input{flex:1;min-width:14rem;font:inherit;padding:.9rem 1.3rem;border-radius:999px;border:2px solid var(--paper);background:transparent;color:var(--paper)}
+  .club input::placeholder{color:rgb(251 246 240 / .7)}
+  .club .msg{margin-top:1rem;font-weight:600;min-height:1.6em}
+
+  /* ---------- פוטר ---------- */
+  footer{background:var(--ink);color:rgb(251 246 240 / .75);padding-block:3rem;font-size:var(--step--1)}
+  footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+  footer .logo{font-size:3rem}
+  footer nav{display:flex;gap:1.5rem}
+
+  /* ---------- רספונסיבי ---------- */
+  @media (max-width:900px){
+    .nav ul{display:none}
+    .hero-word{font-size:44vw}
+    .hero-foot{grid-template-columns:1fr;gap:1.4rem}
+    .roast .wrap,.menu-body,.visit .wrap,.path-intro{grid-template-columns:1fr}
+    .menu-photo{position:relative;top:0}
+    .menu-photo img{aspect-ratio:16/10}
+    .steps{grid-template-columns:1fr 1fr}
+    .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:220px}
+    .mosaic .big{grid-row:span 1;grid-column:span 2}
+    .roast-photo .stamp{inset-inline-end:.8rem}
+  }
+  @media (max-width:520px){
+    .steps{grid-template-columns:1fr}
+    .tabs button{padding:.7rem 1rem}
+  }
+  /* ================= תנועה ומיקרו-אנימציות ================= */
+
+  /* --- זרקור עוקב עכבר ב-Hero --- */
+  .hero{--mx:50%;--my:45%}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(520px circle at var(--mx) var(--my),rgb(227 169 119 / .16),transparent 60%);
+    opacity:0;transition:opacity .6s}
+  .hero.is-hover::before{opacity:1}
+  .hero > *{position:relative;z-index:2}
+  .hero-word{transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.1,1);will-change:transform}
+  .hero-word .rise{filter:drop-shadow(0 30px 40px rgb(0 0 0 / .35))}
+
+  /* --- פולי קפה שנופלים מהעכבר --- */
+  .bean{position:absolute;width:14px;height:18px;pointer-events:none;z-index:2;
+    background:radial-gradient(ellipse at 40% 35%,#8A5A33,#3B2314 70%);border-radius:50%;
+    animation:bean-fall 1.4s cubic-bezier(.3,.1,.6,1) forwards}
+  .bean::after{content:"";position:absolute;inset:3px 6px;border-inline-start:2px solid rgb(227 169 119 / .55);border-radius:50%;transform:rotate(8deg)}
+  @keyframes bean-fall{
+    0%{transform:translate(-50%,-50%) rotate(var(--r0)) scale(.3);opacity:0}
+    15%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r0)) scale(1)}
+    100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + 160px)) rotate(var(--r1)) scale(.7);opacity:0}
+  }
+
+  /* --- סמן טבעת --- */
+  .cursor-ring{position:fixed;top:0;left:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;
+    border:1.5px solid var(--crema);pointer-events:none;z-index:999;mix-blend-mode:difference;
+    transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .3s;opacity:0}
+  .cursor-ring.on{opacity:1}
+  .cursor-ring.hover{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgb(227 169 119 / .9);border-color:transparent}
+  .cursor-ring.down{width:26px;height:26px;margin:-13px 0 0 -13px}
+
+  /* --- כפתורים: מגנט, לחיצה, ברק --- */
+  .btn{position:relative;overflow:hidden;transition:background .2s,color .2s,border-color .2s,transform .35s cubic-bezier(.2,.7,.1,1)}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255 / .45),transparent 70%);transform:translateX(120%);pointer-events:none}
+  .btn:hover::after{transition:transform .7s;transform:translateX(-120%)}
+  .btn:active{transform:scale(.95)!important}
+  .btn > span{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+
+  /* --- ניווט: קו שגדל מימין --- */
+  .nav ul a{position:relative;text-decoration:none!important}
+  .nav ul a::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;background:var(--crema);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+  .nav ul a:hover::after{transform:scaleX(1)}
+  .logo{display:inline-flex}
+  .logo .ch{display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .logo:hover .ch:nth-child(odd){transform:translateY(-5px) rotate(-6deg)}
+  .logo:hover .ch:nth-child(even){transform:translateY(3px) rotate(5deg)}
+
+  /* --- הטיה תלת-ממדית לתמונות --- */
+  [data-tilt]{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.1,1);transform-style:preserve-3d;will-change:transform}
+  [data-tilt].tilting{transition:transform .12s linear}
+  [data-tilt] .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+    background:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),rgb(255 255 255 / .28),transparent 55%)}
+  [data-tilt].tilting .glare{opacity:1}
+  .roast-photo .glare{border-radius:220px 220px 6px 6px}
+  .roast-photo .stamp{transform:translateZ(60px) rotate(-8deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+  .roast-photo:hover .stamp{transform:translateZ(60px) rotate(8deg) scale(1.06)}
+  .stamp-ring{position:absolute;inset:.45rem;border-radius:50%;border:1.5px dashed rgb(251 246 240 / .5);animation:spin 18s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .steps li > .media{position:relative;border-radius:6px;margin-bottom:1rem}
+  .steps li > .media img{margin:0}
+
+  /* --- צ'יפים של טעמים --- */
+  .notes li{transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s;cursor:default}
+  .notes li:hover{transform:translateY(-4px) rotate(-3deg);background:var(--cherry);color:var(--paper)}
+  .notes li:nth-child(even):hover{transform:translateY(-4px) rotate(3deg)}
+
+  /* --- לשוניות: כדור נע --- */
+  .tabs{position:relative}
+  .tabs .pill{position:absolute;top:.35rem;bottom:.35rem;border-radius:999px;background:var(--ink);transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1);z-index:0}
+  .tabs button{position:relative;z-index:1;transition:color .3s}
+  .tabs.has-pill button[aria-selected="true"]{background:none}
+  .tabs button:not([aria-selected="true"]):hover{color:var(--cherry)}
+
+  /* --- שורות תפריט --- */
+  .items li{transition:padding .35s cubic-bezier(.2,.7,.1,1)}
+  .items .lead{transition:border-color .3s}
+  .items .price{display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .items li:hover{padding-inline-start:.6rem}
+  .items li:hover .lead{border-color:var(--cherry)}
+  .items li:hover .price{transform:scale(1.25) rotate(-6deg)}
+  .panel:not([hidden]) .items li{animation:item-in .5s cubic-bezier(.2,.7,.1,1) both}
+  .panel .items li:nth-child(2){animation-delay:.05s}
+  .panel .items li:nth-child(3){animation-delay:.1s}
+  .panel .items li:nth-child(4){animation-delay:.15s}
+  @keyframes item-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+  /* --- חשיפה בגלילה (רק לתמונות התהליך) --- */
+  .js .steps li{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+  .js .steps li .media{clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+  .js .steps.in li{opacity:1;transform:none}
+  .js .steps.in li .media{clip-path:inset(0 0 0 0)}
+  .js .steps li:nth-child(2),.js .steps li:nth-child(2) .media{transition-delay:.12s}
+  .js .steps li:nth-child(3),.js .steps li:nth-child(3) .media{transition-delay:.24s}
+  .js .steps li:nth-child(4),.js .steps li:nth-child(4) .media{transition-delay:.36s}
+
+  /* --- פסיפס: התמונה זזה בתוך המסגרת לפי העכבר --- */
+  .mosaic img{transform:scale(1.12) translate(var(--px,0),var(--py,0));transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+  .mosaic figcaption{transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .3s}
+  .mosaic figure:hover figcaption{transform:translateY(-6px);background:var(--cherry)}
+
+  /* --- שעות --- */
+  .hours tr{transition:background .25s}
+  .hours tr:hover td{background:rgb(255 255 255 / .45)}
+  .hours td{transition:padding .3s}
+  .hours tr:hover td:first-child{padding-inline-start:.6rem}
+
+  /* --- מועדון: רקע עם פרלקסה + זרקור --- */
+  .club{--cx:70%;--cy:50%}
+  .club img{transform:scale(1.1) translate(var(--px,0),var(--py,0));transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+  .club::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(380px circle at var(--cx) var(--cy),rgb(227 169 119 / .22),transparent 60%)}
+  .club input{transition:box-shadow .3s,background .3s}
+  .club input:focus{outline:none;background:rgb(255 255 255 / .1);box-shadow:0 0 0 5px rgb(227 169 119 / .45)}
+  .club .msg.ok{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+  .club input.shake{animation:shake .4s}
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+  @media (hover:none),(pointer:coarse){
+    .cursor-ring{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .steps li{opacity:1;transform:none}
+    .js .steps li .media{clip-path:none}
+    .cursor-ring,.bean{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#">קפסיטו</a>
+    <nav aria-label="ראשי">
+      <ul>
+        <li><a href="#roast">הקלייה של השבוע</a></li>
+        <li><a href="#menu">תפריט</a></li>
+        <li><a href="#place">המקום</a></li>
+        <li><a href="#visit">שעות וכתובת</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-line" href="#menu">הזמנה לאיסוף</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- גיבור -->
+  <section class="hero" aria-label="קפסיטו – בית קלייה וקפה">
+    <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"
+           poster="https://cdn.pixabay.com/video/2020/07/23/45358-443057031_large.jpg"></video>
+    <h1 class="hero-word">
+      <span class="rise">
+        <span class="layer l1">קפסיטו</span>
+      </span>
+    </h1>
+    <div class="wrap hero-foot">
+      <p>בית קלייה קטן ברחוב שבזי. קולים כל בוקר, מגישים עד שהשקית נגמרת.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#menu">לתפריט</a>
+        <a class="btn btn-line" href="#visit">איך מגיעים</a>
+      </div>
+      <div class="status" id="status" role="status">
+        <span class="dot" aria-hidden="true"></span>
+        <span><span id="status-text">פתוח עכשיו</span><small id="status-sub">עד 19:00</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- הקלייה של השבוע -->
+  <section class="roast" id="roast">
+    <div class="wrap">
+      <div class="roast-photo" data-tilt="8">
+        <img src="https://images.unsplash.com/photo-1607681034540-2c46cc71896d?auto=format&fit=crop&w=1200&q=80" alt="ערבוב פולי קפה קלויים במתקן הקירור של מכונת הקלייה" loading="lazy" width="1200" height="1500">
+        <span class="glare"></span>
+        <div class="stamp"><span class="stamp-ring" aria-hidden="true"></span><span>נקלה ב־</span><b id="roast-date">28.12</b><span>לפני יומיים</span></div>
+      </div>
+      <div class="roast-text">
+        <p class="kicker">הקלייה של השבוע</p>
+        <h2>אתיופיה, גוג'י</h2>
+        <p>פולים מעובדים בשיטה הרטובה, מחוות קטנות בגובה 2,100 מטר. קלינו בהיר כדי לשמור על הפרחוניות. הכי טוב בפילטר, מפתיע באספרסו.</p>
+        <dl class="origin">
+          <dt>אזור</dt><dd>גוג'י, סידמו</dd>
+          <dt>זן</dt><dd>הירלום אתיופי</dd>
+          <dt>עיבוד</dt><dd>שטוף</dd>
+          <dt>קלייה</dt><dd>בהירה</dd>
+        </dl>
+        <ul class="notes" aria-label="טעמים">
+          <li>ברגמוט</li><li>אפרסמון</li><li>תה שחור</li><li>דבש פרחים</li>
+        </ul>
+        <a class="btn btn-ink" href="#club">שקית 250 גרם · ‏68 ₪</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- תפריט -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2>מה מגישים</h2>
+        <div class="tabs" role="tablist" aria-label="קטגוריות בתפריט">
+          <button role="tab" id="t-coffee" aria-controls="p-coffee" aria-selected="true">קפה</button>
+          <button role="tab" id="t-bake" aria-controls="p-bake" aria-selected="false" tabindex="-1">מאפים</button>
+          <button role="tab" id="t-cold" aria-controls="p-cold" aria-selected="false" tabindex="-1">קר</button>
+        </div>
+      </div>
+      <div class="menu-body">
+        <figure class="menu-photo" data-tilt="5">
+          <span class="glare"></span><img id="menu-img" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1100&q=80" alt="בריסטה מצייר לב בקצף של לאטה" loading="lazy" width="1100" height="1100">
+        </figure>
+        <div>
+          <div class="panel" id="p-coffee" role="tabpanel" aria-labelledby="t-coffee"
+               data-img="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1100&q=80"
+               data-alt="בריסטה מצייר לב בקצף של לאטה">
+            <ul class="items">
+              <li><div class="row"><h3>אספרסו</h3><span class="lead"></span><span class="price">10</span></div><p>כפול, מהקלייה של השבוע או מהתערובת הקבועה.</p></li>
+              <li><div class="row"><h3>הפוך</h3><span class="lead"></span><span class="price">16</span></div><p>חלב פרה, שיבולת שועל או שקדים – בלי תוספת מחיר.</p></li>
+              <li><div class="row"><h3>קורטדו</h3><span class="lead"></span><span class="price">14</span></div><p>חצי אספרסו, חצי חלב. קטן וחזק.</p></li>
+              <li><div class="row"><h3>פילטר V60</h3><span class="lead"></span><span class="price">22</span></div><p>מוכן לפי הזמנה, ארבע דקות. שואלים אותנו מה מתאים היום.</p></li>
+            </ul>
+          </div>
+          <div class="panel" id="p-bake" role="tabpanel" aria-labelledby="t-bake" hidden
+               data-img="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=1100&q=80"
+               data-alt="קרואסונים טריים על שולחן עץ">
+            <ul class="items">
+              <li><div class="row"><h3>קרואסון חמאה</h3><span class="lead"></span><span class="price">14</span></div><p>48 שעות התפחה, חמאה צרפתית. יוצא מהתנור ב־7:00.</p></li>
+              <li><div class="row"><h3>קרואסון שקדים</h3><span class="lead"></span><span class="price">19</span></div><p>אפוי פעמיים, עם קרם פרנג'יפן.</p></li>
+              <li><div class="row"><h3>שושנת קינמון</h3><span class="lead"></span><span class="price">16</span></div><p>בצק שמרים, קינמון ציילוני וסוכר חום.</p></li>
+              <li><div class="row"><h3>בורקס גבינות</h3><span class="lead"></span><span class="price">18</span></div><p>בולגרית וקשקבל, עם ביצה חומה וטחינה.</p></li>
+            </ul>
+          </div>
+          <div class="panel" id="p-cold" role="tabpanel" aria-labelledby="t-cold" hidden
+               data-img="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=1100&q=80"
+               data-alt="כוס קפה קר עם חלב על שולחן לבן">
+            <ul class="items">
+              <li><div class="row"><h3>קולד ברו</h3><span class="lead"></span><span class="price">18</span></div><p>חליטה קרה של 18 שעות. מתוק בלי סוכר.</p></li>
+              <li><div class="row"><h3>אייס לאטה</h3><span class="lead"></span><span class="price">18</span></div><p>אספרסו כפול על קרח וחלב קר.</p></li>
+              <li><div class="row"><h3>אספרסו טוניק</h3><span class="lead"></span><span class="price">20</span></div><p>טוניק, פלח תפוז ושוט מהקלייה הבהירה.</p></li>
+              <li><div class="row"><h3>לימונענע</h3><span class="lead"></span><span class="price">15</span></div><p>כי לא כולם שותים קפה בשתיים בצהריים.</p></li>
+            </ul>
+          </div>
+          <p class="menu-note">מחירים בשקלים. רוצים להזמין מראש? מתקשרים ל־03-5551234 ואוספים מהחלון.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- מהגרגר לכוס -->
+  <section class="path">
+    <div class="wrap">
+      <div class="path-intro">
+        <h2>מהגרגר לכוס</h2>
+        <p>הכול קורה כאן, מאחורי הדלפק. אפשר להציץ דרך חלון הזכוכית ולראות את המכונה עובדת בכל בוקר בין 6:00 ל־8:00.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="media" data-tilt="10"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80" alt="ערימת פולי קפה" loading="lazy" width="700" height="933"><span class="glare"></span></div>
+          <h3>בחירה</h3>
+          <p>טועמים דוגמאות מכל קציר וקונים ישירות מחוות קטנות.</p>
+        </li>
+        <li>
+          <div class="media" data-tilt="10"><img src="https://images.unsplash.com/photo-1773118360501-00f979fd9322?auto=format&fit=crop&w=700&q=80" alt="פולי קפה טריים במכונת קלייה" loading="lazy" width="700" height="933"><span class="glare"></span></div>
+          <h3>קלייה</h3>
+          <p>מנות של חמישה קילו, 11 עד 14 דקות לכל מנה.</p>
+        </li>
+        <li>
+          <div class="media" data-tilt="10"><img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=700&q=80" alt="שפיכת פולי קפה למטחנה" loading="lazy" width="700" height="933"><span class="glare"></span></div>
+          <h3>מנוחה</h3>
+          <p>הפולים נחים שלושה ימים לפני שהם נכנסים למטחנה.</p>
+        </li>
+        <li>
+          <div class="media" data-tilt="10"><img src="https://images.unsplash.com/photo-1758221052634-33f352d1318b?auto=format&fit=crop&w=700&q=80" alt="מים חמים נשפכים על קפה טחון בפילטר" loading="lazy" width="700" height="933"><span class="glare"></span></div>
+          <h3>חליטה</h3>
+          <p>שוקלים כל כוס. אותו טעם ביום ראשון ובשישי.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- המקום -->
+  <section class="place" id="place">
+    <div class="wrap">
+      <div class="place-top">
+        <h2>שולחן מחכה</h2>
+        <p>שלושים מקומות, ספסל בחוץ מתחת לפיקוס, וויי־פיי בלי סיסמה. לפטופים בבקשה רק עד 11:00.</p>
+      </div>
+      <div class="mosaic">
+        <figure class="big">
+          <img src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?auto=format&fit=crop&w=1300&q=80" alt="בית קפה מודרני עם דלפק מעוגל" loading="lazy">
+          <figcaption>הדלפק</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1758797957671-20943209f1f5?auto=format&fit=crop&w=700&q=80" alt="קרואסונים בויטרינת מאפייה" loading="lazy">
+          <figcaption>הוויטרינה, 7:00</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1542372147193-a7aca54189cd?auto=format&fit=crop&w=700&q=80" alt="לאטה, קרואסון וספר על שולחן בבית קפה" loading="lazy">
+          <figcaption>שולחן ליד החלון</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1300&q=80" alt="אנשים יושבים בבית קפה" loading="lazy">
+          <figcaption>שבת בבוקר</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ביקור -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2>בואו לבקר</h2>
+        <address>שבזי 41, נווה צדק<br>תל אביב–יפו</address>
+        <p>חמש דקות הליכה מתחנת הרכבת הקלה אלנבי. חניית אופניים מול הדלת.</p>
+        <p style="margin-top:2rem"><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%91%D7%96%D7%99+41+%D7%AA%D7%9C+%D7%90%D7%91%D7%99%D7%91" target="_blank" rel="noopener">פתיחה במפות</a></p>
+      </div>
+      <table class="hours" aria-label="שעות פתיחה">
+        <tbody>
+          <tr data-day="0"><td>ראשון</td><td>07:00–19:00</td></tr>
+          <tr data-day="1"><td>שני</td><td>07:00–19:00</td></tr>
+          <tr data-day="2"><td>שלישי</td><td>07:00–19:00</td></tr>
+          <tr data-day="3"><td>רביעי</td><td>07:00–19:00</td></tr>
+          <tr data-day="4"><td>חמישי</td><td>07:00–21:00</td></tr>
+          <tr data-day="5"><td>שישי</td><td>07:00–15:00</td></tr>
+          <tr data-day="6"><td>שבת</td><td>08:30–14:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- שקית חודשית -->
+  <section class="club" id="club">
+    <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy">
+    <div class="wrap">
+      <h2>קלייה טרייה, פעם בחודש, עד הדלת</h2>
+      <p>בכל חודש נשלח לכם 250 גרם מהקלייה החדשה, יומיים אחרי שיצאה מהמכונה. 62 ₪ כולל משלוח, ביטול בכל רגע.</p>
+      <form id="club-form" novalidate>
+        <label for="email" class="skip">כתובת אימייל</label>
+        <input id="email" type="email" placeholder="כתובת האימייל שלכם" required autocomplete="email">
+        <button class="btn btn-solid" type="submit">הצטרפות</button>
+      </form>
+      <p class="msg" id="club-msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">קפסיטו</span>
+    <nav aria-label="רשתות">
+      <a href="#">אינסטגרם</a>
+      <a href="#">וואטסאפ</a>
+      <a href="tel:035551234">03-5551234</a>
+    </nav>
+    <span>צילומים: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+  </div>
+</footer>
+
+<script>
+  // ---- פתוח עכשיו? (לפי שעון ישראל)
+  const HOURS = {0:[7,19],1:[7,19],2:[7,19],3:[7,19],4:[7,21],5:[7,15],6:[8.5,14]};
+  const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+  const fmt = h => `${String(Math.floor(h)).padStart(2,"0")}:${h%1 ? "30" : "00"}`;
+  function israelNow(){
+    const p = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+    const g = t => p.find(x=>x.type===t).value;
+    return {day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), h:+g("hour") + +g("minute")/60};
+  }
+  function updateStatus(){
+    const {day,h} = israelNow();
+    const [o,c] = HOURS[day];
+    const el = document.getElementById("status");
+    const txt = document.getElementById("status-text"), sub = document.getElementById("status-sub");
+    if (h >= o && h < c){
+      el.classList.remove("closed"); txt.textContent = "פתוח עכשיו"; sub.textContent = `עד ${fmt(c)}`;
+    } else {
+      el.classList.add("closed"); txt.textContent = "סגור כרגע";
+      const next = h < o ? day : (day+1)%7;
+      sub.textContent = h < o ? `נפתחים היום ב־${fmt(o)}` : `נפתחים ב${DAYS[next]} ב־${fmt(HOURS[next][0])}`;
+    }
+    document.querySelectorAll(".hours tr").forEach(tr => tr.classList.toggle("today", +tr.dataset.day === day));
+  }
+  updateStatus(); setInterval(updateStatus, 60000);
+
+  // ---- תאריך הקלייה: לפני יומיים
+  const d = new Date(Date.now() - 2*864e5);
+  document.getElementById("roast-date").textContent = `${d.getDate()}.${d.getMonth()+1}`;
+
+  // ---- לשוניות בתפריט
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const img = document.getElementById("menu-img");
+  function select(tab){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    window.movePill?.(tab);
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    if (img.src !== panel.dataset.img){
+      img.classList.add("swap");
+      const pre = new Image(); pre.src = panel.dataset.img;
+      pre.onload = () => { img.src = pre.src; img.alt = panel.dataset.alt; requestAnimationFrame(()=>img.classList.remove("swap")); };
+    }
+  }
+  tabs.forEach((t,i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", e => {
+      // ב-RTL חץ שמאלה מתקדם קדימה
+      const dir = {ArrowLeft:1, ArrowRight:-1}[e.key];
+      if (dir){ const n = tabs[(i+dir+tabs.length)%tabs.length]; n.focus(); select(n); }
+    });
+  });
+
+  // ---- הצטרפות למועדון
+  document.getElementById("club-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const input = document.getElementById("email"), msg = document.getElementById("club-msg");
+    msg.classList.remove("ok"); input.classList.remove("shake"); void msg.offsetWidth;
+    if (!input.checkValidity()){ msg.textContent = "כתובת האימייל חסרה או לא תקינה. בדקו אותה ונסו שוב."; input.classList.add("shake"); input.focus(); return; }
+    msg.textContent = "נרשמתם. השקית הראשונה יוצאת בתחילת החודש.";
+    msg.classList.add("ok");
+    input.value = "";
+  });
+
+  /* ================= תנועה ================= */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  document.documentElement.classList.add("js");
+
+  // ---- סרטון רקע ב-Hero
+  (function heroVideo(){
+    const hero = document.querySelector(".hero"), video = hero.querySelector(".hero-video");
+    if (reduce){ hero.classList.add("video-on"); return; }   // הפחתת תנועה: רק פריים סטטי
+    const small = innerWidth < 900 || navigator.connection?.saveData;
+    video.src = small
+      ? "https://cdn.pixabay.com/video/2020/07/23/45358-443057031_small.mp4"
+      : "https://cdn.pixabay.com/video/2020/07/23/45358-443057031_medium.mp4";
+    video.addEventListener("playing", () => hero.classList.add("video-on"), {once:true});
+    // מנגנים רק כשה-Hero נראה על המסך
+    let onScreen = false;
+    const play = () => video.play().catch(()=>{});
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? play() : video.pause(); }).observe(hero);
+    document.addEventListener("visibilitychange", () => document.hidden ? video.pause() : onScreen && play());
+  })();
+
+  // לוגו: כל אות בנפרד
+  document.querySelectorAll(".logo").forEach(l => {
+    l.setAttribute("aria-label", l.textContent);
+    l.innerHTML = [...l.textContent].map(c => `<span class="ch" aria-hidden="true">${c}</span>`).join("");
+  });
+
+  // לשוניות: כדור נע מתחת ללשונית הנבחרת
+  const tabsEl = document.querySelector(".tabs");
+  const pill = document.createElement("span"); pill.className = "pill"; pill.setAttribute("aria-hidden","true");
+  tabsEl.prepend(pill); tabsEl.classList.add("has-pill");
+  window.movePill = t => { pill.style.left = t.offsetLeft + "px"; pill.style.width = t.offsetWidth + "px"; };
+  const placePill = () => movePill(tabs.find(t => t.getAttribute("aria-selected") === "true"));
+  placePill(); addEventListener("resize", placePill); document.fonts?.ready.then(placePill);
+
+  // חשיפת שלבי התהליך בגלילה
+  const steps = document.querySelector(".steps");
+  if ("IntersectionObserver" in window && !reduce){
+    new IntersectionObserver((ents, obs) => ents.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); obs.disconnect(); } }), {threshold:.2}).observe(steps);
+  } else steps.classList.add("in");
+
+  if (!reduce && finePointer){
+    const lerp = (a,b,t) => a + (b-a)*t;
+
+    // --- Hero: זרקור, הטיית המילה ופולי קפה שנופלים
+    const hero = document.querySelector(".hero"), word = document.querySelector(".hero-word");
+    let lastBean = 0, lx = 0, ly = 0;
+    hero.addEventListener("pointerenter", () => hero.classList.add("is-hover"));
+    hero.addEventListener("pointerleave", () => { hero.classList.remove("is-hover"); word.style.transform = ""; hero.style.setProperty("--vx","0px"); hero.style.setProperty("--vy","0px"); });
+    hero.addEventListener("pointermove", e => {
+      const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      hero.style.setProperty("--mx", x + "px"); hero.style.setProperty("--my", y + "px");
+      const nx = x / r.width - .5, ny = y / r.height - .5;
+      hero.style.setProperty("--vx", (nx*-30) + "px"); hero.style.setProperty("--vy", (ny*-20) + "px");
+      word.style.transform = `perspective(1200px) rotateY(${nx*14}deg) rotateX(${-ny*10}deg) translate3d(${nx*-24}px,${ny*-16}px,0)`;
+      const now = performance.now(), dist = Math.hypot(x-lx, y-ly);
+      if (now - lastBean > 70 && dist > 40 && !e.target.closest("a,button")){
+        lastBean = now; lx = x; ly = y;
+        const b = document.createElement("span"); b.className = "bean";
+        b.style.left = x + "px"; b.style.top = y + "px";
+        const r0 = Math.random()*360;
+        b.style.setProperty("--r0", r0 + "deg"); b.style.setProperty("--r1", (r0 + (Math.random()>.5?1:-1)*(180+Math.random()*180)) + "deg");
+        b.style.setProperty("--dx", ((Math.random()-.5)*80) + "px");
+        hero.appendChild(b); b.addEventListener("animationend", () => b.remove());
+      }
+    });
+
+    // --- טבעת סמן שעוקבת אחרי העכבר
+    const ring = document.createElement("div"); ring.className = "cursor-ring"; ring.setAttribute("aria-hidden","true");
+    document.body.appendChild(ring);
+    let tx = -100, ty = -100, cx = -100, cy = -100;
+    addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; ring.classList.add("on"); });
+    document.addEventListener("pointerleave", () => ring.classList.remove("on"));
+    addEventListener("pointerdown", () => ring.classList.add("down"));
+    addEventListener("pointerup", () => ring.classList.remove("down"));
+    document.addEventListener("pointerover", e => ring.classList.toggle("hover", !!e.target.closest("a,button,[role=tab],input,.notes li")));
+    (function loop(){ cx = lerp(cx, tx, .2); cy = lerp(cy, ty, .2); ring.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); })();
+
+    // --- כפתורים מגנטיים
+    document.querySelectorAll(".btn").forEach(btn => {
+      btn.innerHTML = `<span>${btn.innerHTML}</span>`;
+      const label = btn.firstElementChild;
+      btn.addEventListener("pointermove", e => {
+        const r = btn.getBoundingClientRect(), x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+        btn.style.transform = `translate(${x*.25}px,${y*.35}px)`;
+        label.style.transform = `translate(${x*.12}px,${y*.15}px)`;
+      });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; label.style.transform = ""; });
+    });
+
+    // --- הטיה תלת-ממדית + ברק
+    document.querySelectorAll("[data-tilt]").forEach(el => {
+      const max = +el.dataset.tilt || 8;
+      el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect(), nx = (e.clientX - r.left)/r.width, ny = (e.clientY - r.top)/r.height;
+        el.classList.add("tilting");
+        el.style.setProperty("--ry", ((nx-.5)*max*2) + "deg");
+        el.style.setProperty("--rx", ((.5-ny)*max*2) + "deg");
+        el.style.setProperty("--gx", nx*100 + "%"); el.style.setProperty("--gy", ny*100 + "%");
+      });
+      el.addEventListener("pointerleave", () => { el.classList.remove("tilting"); el.style.setProperty("--rx","0deg"); el.style.setProperty("--ry","0deg"); });
+    });
+
+    // --- פרלקסה בתוך מסגרות: פסיפס ומועדון
+    const parallax = (box, img, amt) => {
+      box.addEventListener("pointermove", e => {
+        const r = box.getBoundingClientRect(), nx = (e.clientX - r.left)/r.width - .5, ny = (e.clientY - r.top)/r.height - .5;
+        img.style.setProperty("--px", (-nx*amt) + "px"); img.style.setProperty("--py", (-ny*amt) + "px");
+        box.style.setProperty("--cx", (nx+.5)*100 + "%"); box.style.setProperty("--cy", (ny+.5)*100 + "%");
+      });
+      box.addEventListener("pointerleave", () => { img.style.setProperty("--px","0px"); img.style.setProperty("--py","0px"); });
+    };
+    document.querySelectorAll(".mosaic figure").forEach(f => parallax(f, f.querySelector("img"), 30));
+    const club = document.querySelector(".club"); parallax(club, club.querySelector("img"), 50);
+  }
+</script>
+</body>
+</html>
